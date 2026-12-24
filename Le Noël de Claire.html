@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Le Noël de Claire</title>
+<meta name="claude:search" content="Un petit QCM de Noël en français pour Claire. Elle répond à sept questions drôles, un paquet cadeau s'ouvre un peu plus à chaque réponse, puis un billet surprise apparaît, suivi du classement des trois cadeaux avec un lien vers chaque lieu. Grand paquet rose illustré sur fond rouge. Quiz de personnalité, carte de Noël interactive, cadeau à déballer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chonburi&family=Outfit:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light;--bg:#b9142f;--deep:#8f0c22;--ink:#fff4f1;--card:#fff4f1;--on:#4a0713;--rose:#ffc4cc;--vert:#0f5145}
+:root[data-r=f]{--bg:#5c0a1c;--deep:#3f0512;--on:#4a0713}
+:root[data-r=r]{--bg:#d9400f;--deep:#a92c05;--on:#3d1204}
+:root[data-r=p]{--bg:#0b5f69;--deep:#07444c;--on:#07363c}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{min-height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;transition:background .8s}
+h1,h2{font-family:Chonburi,Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:clamp(26px,4vw,38px)}
+h1:focus,h2:focus{outline:0}
+button{font:inherit;cursor:pointer;min-height:48px;border:0}
+button:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+main{position:relative;min-height:100vh;min-height:100svh;display:grid;align-items:center;padding:24px max(5vw,16px) 72px;overflow:hidden}
+main::after{content:"";position:absolute;inset:auto 0 0;height:22%;background:var(--deep);border-radius:50% 50% 0 0/40px 40px 0 0;transition:background .8s}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow i{position:absolute;border-radius:50%;background:#fff;opacity:.55;animation:s 14s linear infinite}
+@keyframes s{from{transform:translateY(-12vh)}to{transform:translateY(105vh)}}
+.play,.end{position:relative;z-index:1;width:100%;max-width:1120px;margin:auto}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,5vw,72px);align-items:center}
+.gift{display:block;width:100%;max-width:480px;margin:auto;overflow:visible}
+#lid{transition:transform .6s cubic-bezier(.3,1.5,.5,1);transform-origin:70px 190px}
+#glow{transition:opacity .6s}
+.intro p{font-size:19px;max-width:32em;margin:18px 0 28px}
+.go{background:var(--card);color:var(--on);font-weight:600;font-size:18px;padding:12px 30px;border-radius:99px}
+.go:hover{background:var(--rose)}
+.dots{display:flex;gap:8px;margin:0 0 18px}
+.dots i{flex:1;max-width:44px;height:6px;border-radius:9px;background:var(--deep)}
+.dots i.on{background:var(--rose)}
+.opts{display:grid;gap:12px;margin:24px 0 10px}
+.opts button{background:var(--card);color:var(--on);text-align:left;padding:16px 20px;border-radius:16px;line-height:1.35;box-shadow:0 4px 0 var(--deep);transition:transform .15s,background .15s}
+.opts button:hover{background:#ffe0e3}
+.opts button.sel{background:var(--vert);color:#fff;transform:translateY(3px);box-shadow:none}
+.back{background:none;color:var(--ink);text-decoration:underline;text-underline-offset:4px;padding:0 4px}
+@media(max-width:720px){main{align-items:start}.play{grid-template-columns:minmax(0,1fr);gap:16px}.gift{max-width:min(72vw,320px)}.play.on .gift{max-width:170px}}
+</style>
+<main>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<div class="play" id="play">
+<svg class="gift" viewBox="0 0 480 460" role="img" aria-label="Un paquet cadeau rose au ruban vert">
+<defs><clipPath id="cb"><path d="M84 206h312v216q0 14-14 14H98q-14 0-14-14z"/></clipPath><clipPath id="cl"><rect x="64" y="146" width="352" height="72" rx="10"/></clipPath>
+<radialGradient id="gg"><stop stop-color="#fff3c9"/><stop offset="1" stop-color="#fff3c9" stop-opacity="0"/></radialGradient></defs>
+<ellipse cx="256" cy="438" rx="212" ry="17" fill="#5f0616" opacity=".55"/>
+<g clip-path="url(#cb)"><path fill="#ffc4cc" d="M84 206h312v240H84z"/><g id="st1" fill="#ffdce0"></g><path fill="#e58a98" opacity=".55" d="M322 206h80v240h-80z"/><path fill="#8f0c22" opacity=".3" d="M84 206h312v26H84z"/><path fill="#0f5145" d="M212 206h56v240h-56z"/><path fill="#1c7564" d="M212 206h10v240h-10z"/></g>
+<ellipse id="glow" cx="240" cy="205" rx="210" ry="80" fill="url(#gg)" opacity="0"/>
+<g id="lid"><g clip-path="url(#cl)"><path fill="#ffd0d6" d="M64 146h352v72H64z"/><g id="st2" fill="#ffe8ea"></g><path fill="#e58a98" opacity=".5" d="M330 146h90v72h-90zM64 206h352v12H64z"/><path fill="#0f5145" d="M208 146h64v72h-64z"/><path fill="#1c7564" d="M208 146h11v72h-11z"/></g>
+<path fill="#0b4238" d="M232 138q-50 30-78 82l30-6 14 24q18-60 48-92zM248 138q50 30 78 82l-30-6-14 24q-18-60-48-92z"/>
+<path fill="#146353" d="M236 136C190 40 96 28 92 84c-4 50 80 66 144 52z"/><path fill="#0b4238" d="M226 130c-30-44-88-66-98-42-8 24 46 44 98 42z"/>
+<path fill="#146353" d="M244 136C290 40 384 28 388 84c4 50-80 66-144 52z"/><path fill="#0b4238" d="M254 130c30-44 88-66 98-42 8 24-46 44-98 42z"/>
+<rect x="214" y="108" width="52" height="46" rx="14" fill="#1c7564"/><path d="M256 110q10 4 10 14v18q0 10-10 12z" fill="#0b4238"/></g>
+</svg>
+<section class="intro" id="intro"><h1>Joyeux Noël, Claire</h1>
+<p>Il y a un cadeau dans ce paquet, mais il ne sait pas encore ce qu’il est. Réponds à sept questions, sans tricher et sans trop réfléchir. C’est toi qui le décides.</p>
+<button class="go" id="go">Défaire le ruban</button></section>
+<section id="quiz" hidden><div class="dots" id="dots" role="img"></div><h2 id="q" tabindex="-1"></h2><div class="opts" id="opts"></div><button class="back" id="back">Question précédente</button></section>
+</div>
+<style>
+.end{text-align:center}
+.end>p{text-wrap:balance;max-width:36em;margin:14px auto 26px;font-size:19px}
+.tk{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);max-width:900px;margin:auto;text-align:left;color:var(--on);filter:drop-shadow(0 14px 0 var(--deep));animation:up .9s cubic-bezier(.2,1.3,.4,1)}
+@keyframes up{from{transform:translateY(60vh) rotate(-8deg)}}
+.tk svg{display:block;width:100%;height:100%;border-radius:18px 0 0 18px}
+.stub{background:var(--card);border-radius:0 18px 18px 0;padding:28px 26px;display:flex;flex-direction:column;justify-content:center;gap:10px;border-left:3px dashed var(--bg)}
+.stub h2{font-size:clamp(28px,3.6vw,38px)}.stub p{margin:0}.stub b{font-weight:600}
+.stub hr{width:100%;border:0;border-top:1px solid currentColor;opacity:.3;margin:6px 0}
+@media(max-width:720px){.tk{grid-template-columns:minmax(0,1fr);max-width:440px}.tk svg{border-radius:18px 18px 0 0}.stub{border-radius:0 0 18px 18px;border-left:0;border-top:3px dashed var(--bg);padding:22px}}
+.rank{max-width:900px;margin:64px auto 0;text-align:left}
+.rank ol{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+.rank li{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:6px 18px;align-items:center;background:var(--card);color:var(--on);border-radius:18px;padding:18px 22px}
+.rank .n{font:400 38px/1 Chonburi,Georgia,serif}
+.rank h3{margin:0;font:400 23px/1.2 Chonburi,Georgia,serif}.rank li p{margin:2px 0 8px;font-size:16px}
+.rank .bar{height:8px;border-radius:9px;background:#ecd3d1}.rank .bar i{display:block;height:100%;border-radius:9px;background:var(--bg)}
+.rank a{display:flex;align-items:center;min-height:48px;padding:8px 20px;border-radius:99px;background:var(--bg);color:#fff;font-weight:600;text-decoration:none}
+.rank a:hover{background:var(--deep)}.rank a:focus-visible{outline:3px solid var(--on);outline-offset:3px}
+@media(max-width:560px){.rank li{grid-template-columns:34px minmax(0,1fr);padding:18px}.rank a{grid-column:2;justify-self:start;margin-top:6px}}
+</style>
+<section class="end" id="end" hidden><h1 id="rt" tabindex="-1"></h1><p id="rp"></p><div class="tk"><div id="art"></div><div class="stub"><p>Billet pour Claire</p><h2 id="tn"></h2><p id="tl"></p><hr><p><b>Date :</b> ta venue à Padoue</p></div></div><div class="rank"><h2>Ton classement</h2><ol id="rank"></ol></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+// Chaque question : [texte, réponses]. f = La Fenice, r = rage room, p = Plaza.
+const Q=[
+["Vendredi, 19 h. La semaine a été longue. Ton premier geste ?",{p:"Je coupe mon téléphone et je m’allonge.",f:"Je me change : ce soir, on sort.",r:"Je ferme la porte et je crie un bon coup."}],
+["Quelqu’un te double dans la file à la boulangerie.",{f:"Je pousse un soupir de tragédienne, que toute la rue entend.",r:"Il va le regretter, lui et son croissant.",p:"Je ferme les yeux et je pense à la mer."}],
+["Le repas de Noël tourne à la dispute. Que fais-tu ?",{r:"Je m’occupe de la vaisselle. À ma façon.",p:"Je reprends du dessert, loin du bruit.",f:"Je quitte la table sur une réplique mémorable."}],
+["Quel animal t’habite en ce moment ?",{p:"Une loutre qui flotte sur le dos.",r:"Un taureau dans un magasin de porcelaine.",f:"Un cygne, et qu’on le regarde."}],
+["On t’offre un vase vraiment très moche.",{f:"Je lui invente un passé : un amour, une trahison, un naufrage.",p:"J’y mets des fleurs et on n’en parle plus.",r:"Il ne passera pas la soirée."}],
+["Ton réveil sonne.",{r:"Il vole à travers la chambre.",f:"J’ouvre les rideaux d’un grand geste.",p:"Encore dix minutes. Ou deux heures."}],
+["Dernière question. En 2027, il te faut plus de…",{p:"Douceur.",f:"Frissons.",r:"Défoulement."}]];
+const R={
+f:["Le rideau se lève","Tu aimes le beau, le grand, et un peu le drame. Il te fallait une salle à ta mesure.","La Fenice","Une soirée à l’opéra de Venise : les dorures, le velours rouge, et la salle qui plonge dans le noir.","https://www.teatrolafenice.it/calendario/"],
+r:["Tout doit casser","Sous ton calme apparent, il y a des assiettes qui tremblent. Cette fois, tu as le droit.","Rage room","À Padova, une pièce entière à démolir : des assiettes, des bouteilles, et personne pour te gronder.","https://www.losfogatoio.it/"],
+p:["Ne bouge plus","Tu en as assez fait. Une journée entière t’attend, et personne n’a le droit de te presser.","Le Plaza","Trois piscines thermales, sauna, hammam, piscine panoramique","https://www.plaza.it/it/spa_wellness/plaza_wellness-211.html"]};
+const rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const svg=(l,s)=>`<svg viewBox="0 0 600 440" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${l}">${s}</svg>`;
+const A={
+f:()=>svg("Une scène de théâtre au rideau rouge, encadrée de loges dorées",`<defs><linearGradient id="a1" x2="0" y2="1"><stop stop-color="#ffe9b0"/><stop offset="1" stop-color="#f3b27a"/></linearGradient></defs><path fill="#e2b765" d="M0 0h600v440H0z"/>
+${[0,1,2,3].map(r=>rep(2,s=>rep(2,c=>{const x=s?600-62-c*66:4+c*66,y=14+r*92;return `<path fill="#7c1022" d="M${x} ${y+64}V${y+26}q29-34 58 0v38z"/><path fill="#b9253d" d="M${x} ${y+30}q29-38 58 0-10 16-20 2-9 14-19 0-9 14-19-2z"/><rect x="${x-3}" y="${y+62}" width="64" height="17" rx="4" fill="#fff0cd"/><circle cx="${x+29}" cy="${y+70}" r="4" fill="#c18a35"/>`}))).join('')}
+<path fill="#f7dca0" d="M138 380V120Q300-30 462 120v260z"/><path fill="url(#a1)" d="M156 372V130Q300 2 444 130v242z"/>
+<circle cx="300" cy="196" r="58" fill="#fff6da"/><path fill="#c96a4c" d="M190 372v-92h34v-34l22-22 22 22v34h26v-60l12-30 12 30v60h32v-44h40v136z"/><path fill="#a24a3a" d="M190 330h220v42H190z" opacity=".6"/>
+<path fill="#c01d38" d="M156 372V130Q230 62 300 58q-14 130-104 190 10 60-8 124zM444 372V130Q370 62 300 58q14 130 104 190-10 60 8 124z"/><path fill="none" stroke="#86102a" stroke-width="7" d="M178 372q12-70 0-128Q250 190 276 72M422 372q-12-70 0-128Q350 190 324 72M204 100q-12 80-34 130M396 100q12 80 34 130"/>
+<path fill="none" stroke="#ffe3a0" stroke-width="9" stroke-linecap="round" d="M160 254q20 12 38-6M440 254q-20 12-38-6"/>
+<path fill="#8a4a22" d="M120 372h360l24 26H96z"/><path fill="#3f0512" d="M0 398h600v42H0z"/>${rep(13,i=>`<path fill="#280209" d="M${i*48-14} 440v-20q20-26 40 0v20z"/><circle cx="${i*48+6}" cy="406" r="11" fill="#280209"/>`)}`),
+r:()=>svg("Une assiette et un vase qui volent en éclats sous une batte",`<path fill="#ff8a3c" d="M0 0h600v440H0z"/><path fill="#ffb45e" d="M300 200 60 0h130zM300 200 330 0h130zM300 200 600 60v110zM300 200 600 300v120zM300 200 0 120v110zM300 200 0 330v110h40z"/><path fill="#7a2408" d="M0 352h600v88H0z"/><path fill="#94310d" d="M0 352h600v12H0z"/>
+<path fill="#5a1804" opacity=".5" d="M70 408h470l-40 14H110z"/>
+<g fill="#fff6ee"><path d="M282 176 200 96q48-40 112-30z"/><path d="M322 170 330 62q62 8 96 54z"/><path d="M340 196l108-46q24 56 2 108z"/><path d="M326 232l100 56q-36 48-88 54z"/><path d="M288 236l22 112q-70 0-108-46z"/><path d="M270 206l-88 72q-24-62 2-134z"/></g>
+<g fill="none" stroke="#1f6fb0" stroke-width="7"><path d="M226 104q36-22 78-20M342 80q38 8 64 34M430 176q8 32 0 66M406 292q-22 26-52 34M294 330q-42-4-70-30M194 254q-10-42 2-84"/></g>
+<g fill="#ffd9bd"><path d="M282 176l30-110 0 20-22 92zM340 196l108-46-4 14-96 40zM270 206l-88 72-2-14 82-62z"/></g>
+<g transform="rotate(-36 300 200)"><path fill="#7b4320" d="M294 192q120-28 250-8 22 6 22 20t-22 20q-130 20-250-8z" transform="translate(10 6)"/><path fill="#c97f3f" d="M294 192q120-28 250-8 22 6 22 20t-22 14q-130 8-250-14z" transform="translate(10 0)"/></g>
+<path fill="#fff" d="m300 140 14 38 38-14-18 36 36 18-40 8 8 40-34-24-26 32-2-42-42 0 34-26-26-32 40 8z"/>
+<g fill="#2f9c95"><path d="m90 372 26-62 34 26 6 40zM168 380l8-44 40 40zM60 388l22-26 14 26z"/></g><g fill="#1c716c"><path d="m116 310 34 26 6 40-24-6z"/></g>
+<g fill="#fff6ee"><path d="m430 384 24-40 36 34zM508 378l12-24 24 26zM112 60l30 10-20 22zM500 220l30 6-18 26zM72 200l20-14 8 28z"/></g><path fill="#1f6fb0" d="m380 388 14-22 20 24zM150 30l18-8 2 20zM540 110l18 4-12 16z"/>`),
+p:()=>svg("Un bassin de spa au clair de lune, avec des serviettes et de la vapeur",`<defs><linearGradient id="c1" x2="0" y2="1"><stop stop-color="#0d7f8b"/><stop offset="1" stop-color="#5fd0c8"/></linearGradient></defs><path fill="#f3d9c4" d="M0 0h600v440H0z"/><path fill="#e3bfa5" d="M0 0h34v300H0zM566 0h34v300h-34z"/>
+${[0,1,2].map(i=>{const x=56+i*172;return `<path fill="#fff1e4" d="M${x-10} 290V104q82-104 164 0v186z"/><path fill="#123f56" d="M${x} 290V108q72-92 144 0v182z"/><path fill="#1d5e73" d="M${x} 290v-60q40-44 78-14 34-26 66 6v68z"/>`}).join('')}
+<circle cx="322" cy="118" r="24" fill="#fff3cf"/><g fill="#fff">${[[86,130],[160,96],[176,160],[260,150],[368,170],[440,120],[508,150],[466,186]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="3"/>`).join('')}</g>
+<path fill="#fff1e4" d="M0 286h600v22H0z"/><path fill="#c99a7c" d="M0 306h600v8H0z"/><path fill="url(#c1)" d="M0 314h600v126H0z"/>
+<g fill="none" stroke="#d6fff8" stroke-width="5" stroke-linecap="round" opacity=".75"><path d="M60 350q20-10 40 0t40 0M250 340q20-10 40 0t40 0M200 392q24-12 48 0t48 0 48 0M430 372q20-10 40 0t40 0M50 418q20-10 40 0t40 0M400 420q20-10 40 0t40 0"/></g><ellipse cx="322" cy="362" rx="44" ry="7" fill="#fff3cf" opacity=".8"/>
+<g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".45"><path d="M200 296q-24-34 0-66t0-66M262 300q-20-28 0-54t0-54M390 298q24-32 0-62t0-60"/></g>
+<g><rect x="444" y="262" width="128" height="28" rx="13" fill="#fff"/><rect x="450" y="236" width="116" height="28" rx="13" fill="#ff9d8a"/><rect x="456" y="210" width="104" height="28" rx="13" fill="#fff"/><path fill="#d8c6bb" d="M540 262h20q12 2 12 14t-13 14h-19zM532 210h16q12 2 12 14t-13 14h-15z" opacity=".7"/><path fill="#e2745f" d="M536 236h18q12 2 12 14t-13 14h-17z"/></g>
+<g><path fill="#fff6ec" d="M44 246h40v44H44z"/><path fill="#d9c3b2" d="M70 246h14v44H70z"/><path stroke="#4a3328" stroke-width="3" d="M64 246v-10"/><path fill="#ff9b3d" d="M64 210q16 18 0 28-16-10 0-28z"/><path fill="#ffe08a" d="M64 222q7 9 0 15-7-6 0-15z"/></g>`)};
+$('snow').innerHTML=rep(34,i=>{const z=3+i*7%6;return `<i style="left:${i*37%100}%;top:${i*53%90}%;width:${z}px;height:${z}px;animation-delay:-${i*1.7%14}s;animation-duration:${12+i%5*3}s"></i>`});
+$('st1').innerHTML=rep(9,i=>`<path d="M${84+i*38} 206h16v240h-16z"/>`);
+$('st2').innerHTML=rep(10,i=>`<path d="M${64+i*38} 146h16v72h-16z"/>`);
+let n=-1,a=[],busy=false;
+// Le plus de réponses gagne ; à égalité, la réponse la plus récente tranche.
+const count=k=>a.filter(x=>x===k).length;
+const order=()=>['f','r','p'].sort((x,y)=>count(y)-count(x)||a.lastIndexOf(y)-a.lastIndexOf(x));
+const result=focus=>{const o=order(),k=o[0],r=R[k];document.documentElement.dataset.r=k;$('play').hidden=true;$('end').hidden=false;$('rt').textContent=r[0];$('rp').textContent=r[1];$('tn').textContent=r[2];$('tl').textContent=r[3];$('art').innerHTML=A[k]();
+ $('rank').innerHTML=o.map((x,i)=>{const c=count(x);return `<li><span class="n">${i+1}</span><div><h3>${R[x][2]}</h3><p>${c} réponse${c>1?'s':''} sur ${Q.length}</p><div class="bar"><i style="width:${c/Q.length*100}%"></i></div></div><a href="${R[x][4]}" target="_blank" rel="noopener" aria-label="Voir le site : ${R[x][2]}">Voir le site</a></li>`}).join('');scrollTo(0,0);if(focus)$('rt').focus({preventScroll:true})};
+const show=focus=>{
+ if(n>=Q.length)return result(focus);
+ const on=n>=0;$('intro').hidden=on;$('quiz').hidden=!on;$('play').classList.toggle('on',on);
+ const k=Math.max(n,0);$('lid').style.transform=`translateY(${-k*7}px) rotate(${-k*2.4}deg)`;$('glow').style.opacity=k/6;
+ if(!on)return;
+ $('dots').innerHTML=rep(Q.length,i=>`<i class="${i<=n?'on':''}"></i>`);$('dots').setAttribute('aria-label',`Question ${n+1} sur ${Q.length}`);
+ $('q').textContent=Q[n][0];$('opts').innerHTML=Object.entries(Q[n][1]).map(([k,t])=>`<button data-k="${k}" class="${a[n]===k?'sel':''}">${t}</button>`).join('');
+ scrollTo(0,0);if(focus)$('q').focus({preventScroll:true})};
+$('go').onclick=()=>{n=0;show(true)};
+$('back').onclick=()=>{if(busy)return;n--;show(true)};
+$('opts').onclick=e=>{const b=e.target.closest('button');if(!b||busy)return;busy=true;a[n]=b.dataset.k;for(const x of $('opts').children)x.classList.toggle('sel',x===b);setTimeout(()=>{busy=false;n++;show(true)},380)};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({n,a}));
+const start=d=>{if(Array.isArray(d?.a)&&Number.isInteger(d.n)){n=d.n;a=d.a}
+ const t={'#billet-1':'f','#billet-2':'r','#billet-3':'p'}[location.hash];if(t){a=[...'frp'.replace(t,''),...'frp'.replace(t,'')[0],t,t,t,t];n=Q.length}show()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
